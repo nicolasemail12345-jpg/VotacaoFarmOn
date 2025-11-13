@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votação</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+    }
+
+    .voting-container {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+
+    .fruit-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        width: 200px;
+    }
+
+    .fruit-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .fruit-card button {
+        padding: 10px 20px;
+        border: none;
+        background: #4CAF50;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .fruit-card button:hover {
+        background: #45a049;
+    }
+
+    .chart-container {
+        display: flex;
+        gap: 40px;
+        align-items: flex-end;
+        justify-content: center;
+        width: 80%;
+        max-width: 500px;
+    }
+
+    .bar {
+        width: 80px;
+        height: 50px;
+        background: #4CAF50;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        border-radius: 5px 5px 0 0;
+        transition: height 0.3s;
+        position: relative;
+    }
+
+    .bar span {
+        position: absolute;
+        top: -25px;
+        font-weight: bold;
+    }
+
+    .bar-label {
+        text-align: center;
+        margin-top: 5px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<h1>Quem é o melhor dono da Farm On?</h1>
+
+<div class="voting-container">
+    <div class="fruit-card">
+        <img src="alex.png" alt="Alex">
+        <h2>Alex</h2>
+        <button onclick="vote('apple')">Votar</button>
+    </div>
+    <div class="fruit-card">
+        <img src="yure.png" alt="Yure">
+        <h2>Yure</h2>
+        <button onclick="vote('banana')">Votar</button>
+    </div>
+</div>
+
+<div class="chart-container">
+    <div>
+        <div class="bar" id="apple-bar"><span id="apple-count">0</span></div>
+        <div class="bar-label">Alex</div>
+    </div>
+    <div>
+        <div class="bar" id="banana-bar"><span id="banana-count">0</span></div>
+        <div class="bar-label">Yure</div>
+    </div>
+</div>
+
+<script>
+    // Recupera os votos do localStorage ou inicializa com 0
+    let votes = JSON.parse(localStorage.getItem('votes')) || { apple: 0, banana: 0 };
+
+    // Função para atualizar a contagem e o gráfico
+    function updateChart() {
+        const totalVotes = votes.apple + votes.banana;
+        const appleBar = document.getElementById('apple-bar');
+        const bananaBar = document.getElementById('banana-bar');
+
+        // Altura proporcional ao total de votos
+        const maxHeight = 200; // px
+        appleBar.style.height = ((votes.apple / (totalVotes || 1)) * maxHeight) + 'px';
+        bananaBar.style.height = ((votes.banana / (totalVotes || 1)) * maxHeight) + 'px';
+
+        document.getElementById('apple-count').innerText = votes.apple;
+        document.getElementById('banana-count').innerText = votes.banana;
+    }
+
+    // Função para votar
+    function vote(fruit) {
+        votes[fruit]++;
+        localStorage.setItem('votes', JSON.stringify(votes)); // Salva os votos no localStorage
+        updateChart(); // Atualiza o gráfico
+    }
+
+    // Inicializa o gráfico com os votos atuais
+    updateChart();
+</script>
+</body>
+</html>
